@@ -8,7 +8,7 @@ Acikiwir Task adalah aplikasi Android untuk membantu mahasiswa mengatur tugas da
 | Version | Status | Download |
 |---|---|---|
 | **0.1.1** | Latest | [Download APK](https://github.com/USERNAME/REPOSITORY/releases/download/v0.1.1/app-release.apk) |
-| 0.1.0 | Previous | [Download APK](https://github.com/2381020/Acikiwir-Tasks/releases/download/v0.1.0) |
+| 0.1.0 | Previous | [Download APK](https://github.com/2381020/Acikiwir-Tasks/releases/download/v0.1.0/Acikiwir-Task-v0.1.0.apk) |
 
 Pilih versi yang ingin diunduh. Disarankan menggunakan versi terbaru untuk mendapatkan pembaruan aplikasi.
 Unduh APK di atas untuk memasang aplikasi langsung di perangkat Android.
