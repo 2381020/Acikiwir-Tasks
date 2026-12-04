@@ -3,7 +3,9 @@
 Acikiwir Task adalah aplikasi Android untuk membantu mahasiswa mengatur tugas dan kegiatan perkuliahan. Aplikasi ini dikembangkan menggunakan Flutter dan dirancang agar pengelolaan tugas lebih mudah dilakukan.
 
 ## **Download**
+## Download
 
+[![Download APK](https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android)](LINK_GITHUB_RELEASE)
 **[Download Acikiwir Task APK](./app-release.apk)**
 
 Unduh APK di atas untuk memasang aplikasi langsung di perangkat Android.
