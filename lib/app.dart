@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -126,8 +125,7 @@ class _AppRootState extends ConsumerState<_AppRoot> {
     final useRail = width >= 640;
 
     // Periksa apakah keyboard sedang terbuka.
-    final keyboardIsOpen =
-        MediaQuery.of(context).viewInsets.bottom > 0;
+    final keyboardIsOpen = MediaQuery.of(context).viewInsets.bottom > 0;
 
     if (useRail) {
       return Scaffold(
@@ -135,12 +133,10 @@ class _AppRootState extends ConsumerState<_AppRoot> {
         extendBody: true,
 
         // FAB disembunyikan ketika keyboard terbuka.
-        floatingActionButton: keyboardIsOpen
-            ? null
-            : _buildFloatingActionButton(context, ref),
+        floatingActionButton:
+            keyboardIsOpen ? null : _buildFloatingActionButton(context, ref),
 
-        floatingActionButtonLocation:
-            FloatingActionButtonLocation.centerDocked,
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
         body: Row(
           children: [
@@ -161,12 +157,10 @@ class _AppRootState extends ConsumerState<_AppRoot> {
       key: const ValueKey('home'),
 
       // FAB disembunyikan ketika keyboard terbuka.
-      floatingActionButton: keyboardIsOpen
-          ? null
-          : _buildFloatingActionButton(context, ref),
+      floatingActionButton:
+          keyboardIsOpen ? null : _buildFloatingActionButton(context, ref),
 
-      floatingActionButtonLocation:
-          FloatingActionButtonLocation.centerDocked,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
       bottomNavigationBar: _buildBottomBar(context, ref),
 
@@ -219,8 +213,7 @@ class _AppRootState extends ConsumerState<_AppRoot> {
 
   Widget _buildBottomBar(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
-    final isLight =
-        Theme.of(context).brightness == Brightness.light;
+    final isLight = Theme.of(context).brightness == Brightness.light;
 
     final barColor = isLight ? Colors.white : scheme.surface;
 
@@ -347,9 +340,8 @@ class _AppRootState extends ConsumerState<_AppRoot> {
                         color: isActive ? activeColor : inactiveColor,
                         fontSize: 10.5,
                         height: 1.1,
-                        fontWeight: isActive
-                            ? FontWeight.w700
-                            : FontWeight.w500,
+                        fontWeight:
+                            isActive ? FontWeight.w700 : FontWeight.w500,
                       ),
                     ),
                   ),
@@ -436,86 +428,174 @@ class _LockScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final palette = BrandPalette.on(context);
+
+    const primaryBlue = Color(0xFF0866E9);
 
     return Scaffold(
-      body: Container(
-        color: palette.soft,
-        child: SafeArea(
-          child: Center(
+      backgroundColor: scheme.surface,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 28,
+              vertical: 32,
+            ),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Spacer(flex: 3),
-                    const BrandMark(size: 92),
-                    const SizedBox(height: 22),
-                    Text(
-                      'Acikiwir Tasks',
-                      style: theme.textTheme.headlineSmall,
+              constraints: const BoxConstraints(
+                maxWidth: 360,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // APP BRANDING
+                  Image.asset(
+                    'assets/images/app_icon.png',
+                    width: 76,
+                    height: 76,
+                    fit: BoxFit.contain,
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  Text(
+                    'Acikiwir Tasks',
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.5,
+                      color: scheme.onSurface,
                     ),
-                    const SizedBox(height: 8),
-                    Pill(
-                      icon: checking
-                          ? Icons.hourglass_top_rounded
-                          : Icons.lock_outline_rounded,
-                      label: checking
-                          ? 'Membuka catatanmu…'
-                          : 'Catatanmu terkunci',
-                      background: scheme.secondaryContainer,
-                      foreground: scheme.onSecondaryContainer,
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Text(
+                    'Ruang sederhana untuk mengatur aktivitasmu.',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                      height: 1.5,
                     ),
-                    const Spacer(flex: 2),
-                    SizedBox(
-                      height: 56,
-                      child: checking
-                          ? const Center(
-                              child: SizedBox(
-                                width: 24,
-                                height: 24,
+                  ),
+
+                  const SizedBox(height: 52),
+
+                  // AUTHENTICATION STATUS
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    child: checking
+                        ? Column(
+                            key: const ValueKey('checking'),
+                            children: [
+                              const SizedBox(
+                                width: 28,
+                                height: 28,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.5,
                                 ),
                               ),
-                            )
-                          : SizedBox(
-                              width: double.infinity,
-                              child: FilledButton.icon(
-                                onPressed: onUnlock,
-                                icon: const Icon(
-                                  Icons.fingerprint_rounded,
+                              const SizedBox(height: 18),
+                              Text(
+                                'Menyiapkan aplikasi...',
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                  fontWeight: FontWeight.w500,
                                 ),
-                                label: const Text('Buka kunci'),
                               ),
-                            ),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.verified_user_outlined,
-                          size: 15,
-                          color: scheme.onSurfaceVariant,
+                            ],
+                          )
+                        : Column(
+                            key: const ValueKey('locked'),
+                            children: [
+                              Container(
+                                width: 60,
+                                height: 60,
+                                decoration: BoxDecoration(
+                                  color: primaryBlue.withValues(
+                                    alpha: 0.08,
+                                  ),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: const Icon(
+                                  Icons.fingerprint_rounded,
+                                  size: 32,
+                                  color: primaryBlue,
+                                ),
+                              ),
+                              const SizedBox(height: 22),
+                              Text(
+                                'Selamat datang kembali',
+                                textAlign: TextAlign.center,
+                                style: theme.textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color: scheme.onSurface,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                'Buka kunci untuk melanjutkan aktivitasmu.',
+                                textAlign: TextAlign.center,
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                  height: 1.5,
+                                ),
+                              ),
+                              const SizedBox(height: 28),
+                              SizedBox(
+                                width: double.infinity,
+                                height: 52,
+                                child: FilledButton.icon(
+                                  onPressed: onUnlock,
+                                  icon: const Icon(
+                                    Icons.fingerprint_rounded,
+                                    size: 21,
+                                  ),
+                                  label: const Text(
+                                    'Buka Acikiwir',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: scheme.primary,
+                                    foregroundColor: scheme.onPrimary,
+                                    elevation: 0,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                  ),
+
+                  const SizedBox(height: 56),
+
+                  // SECURITY INFORMATION
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.shield_outlined,
+                        size: 15,
+                        color: scheme.onSurfaceVariant.withValues(
+                          alpha: 0.75,
                         ),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            'Data tersimpan terenkripsi di HP ini',
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: scheme.onSurfaceVariant,
-                            ),
+                      ),
+                      const SizedBox(width: 7),
+                      Flexible(
+                        child: Text(
+                          'Privasi dan keamanan tetap terjaga.',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
                           ),
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),
